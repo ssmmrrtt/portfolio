@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Когда заказывать товар</title>
+<meta name="description" content="Модель запасов считает точку заказа и страховой запас и показывает, когда полка опустеет.">
+<meta name="theme-color" content="#C9CBF2">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="stock.css">
+<script type="module" src="stock.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/stock">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1 id="answer"></h1>
+    <p id="why"></p>
+  </div>
+  <form id="form">
+    <fieldset><legend>Товар</legend><div class="goods" id="goods"></div></fieldset>
+    <label>Сейчас на складе <output id="have-out"></output><input type="range" name="have" min="0" max="600" step="10"></label>
+    <label>Поставка идёт <output id="lead-out"></output><input type="range" name="lead" min="2" max="21"></label>
+    <label>Закупаем на <output id="cycle-out"></output><input type="range" name="cycle" min="7" max="30"></label>
+    <label>Товар должен быть <output id="level-out"></output><input type="range" name="level" min="0" max="3"></label>
+  </form>
+  <figure><figcaption>Остаток на складе на 60 дней вперёд, шт. <label class="switch"><input type="checkbox" id="orders" checked> Заказывать вовремя</label></figcaption>
+    <div id="chart"></div><p class="tip" id="tip"></p></figure>
+</section>
+<section class="story">
+  <h2>Запас на случай, если спрос подскочит</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>Закажешь поздно, и полка пустая. Закажешь лишнего, и деньги лежат на складе.</p></div>
+    <div><h3>Страховой запас</h3><p>Модель смотрит, как сильно скачут продажи за последние 90 дней, и добавляет запас на время поставки.</p></div>
+    <div><h3>Точка заказа</h3><p>Это остаток, при котором пора заказывать: продажи за время поставки плюс страховой запас.</p></div>
+    <div><h3>Проверка на будущем</h3><p>Модель проигрывает 60 дней вперёд. Выключите заказы, и график покажет, когда товар кончится.</p></div>
+    <div><h3>Тесты</h3><p>Формулы проверены на примерах, посчитанных вручную, вместе с крайними случаями: пустой склад, ровный спрос.</p></div>
+    <div><h3>Ограничения</h3><p>История продаж вымышлена. Сезоны, акции и срывы поставок модель не учитывает.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/stock/model.js">Модель</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/stock/model.test.mjs">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../dwh/"><small>Следующий проект</small>1С, CRM и Excel в одном хранилище</a></nav>
+</body>
+</html>

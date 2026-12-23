@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бронь столика на плане зала</title>
+<meta name="description" content="Гость выбирает день, час и столик прямо на плане ресторана. Занятые места видны сразу.">
+<meta name="theme-color" content="#F1F5FC">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="tables.css">
+<script type="module" src="tables.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/tables">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <form class="lead" id="form">
+    <h1>Столик у окна</h1>
+    <fieldset><legend>День</legend><div class="days" id="days"></div></fieldset>
+    <label class="time">Время <output id="clock"></output><input type="range" id="time" min="720" max="1260" step="30" value="1140"></label>
+    <div class="guests"><span id="g-label">Гостей</span><button type="button" id="less" aria-label="Меньше гостей">−</button><output id="guests" aria-labelledby="g-label"></output><button type="button" id="more" aria-label="Больше гостей">+</button></div>
+    <div class="pick" aria-live="polite"><strong id="chosen"></strong><span id="note"></span></div>
+    <div class="acts"><button type="submit" id="book">Забронировать</button><button type="button" id="best">Подобрать</button></div>
+  </form>
+  <div class="hall">
+    <svg id="plan" viewBox="0 0 1000 720" role="group" aria-label="План зала"></svg>
+    <ul class="legend"><li class="free">Свободен</li><li class="small">Мал для компании</li><li class="busy">Занят</li><li class="mine">Ваша бронь</li></ul>
+  </div>
+</section>
+<section class="own" aria-labelledby="own-title"><h2 id="own-title">Ваши брони</h2><ul id="own"></ul></section>
+<section class="story">
+  <h2>Гость сам видит зал, и звонок не нужен</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>По телефону гость не знает, какой стол ему дадут, а администратор сверяется с тетрадью и держит линию занятой.</p></div>
+    <div><h3>Свободные места</h3><p>Бронь держится два часа. Если стол занят хотя бы на часть этого времени, выбрать его нельзя.</p></div>
+    <div><h3>Подбор</h3><p>Кнопка находит самый маленький подходящий стол, чтобы пара не заняла место для восьмерых.</p></div>
+    <div><h3>Доступность</h3><p>Столы выбираются мышью, пальцем и клавиатурой. Состояние видно не только по цвету: у занятых столов сидят гости.</p></div>
+    <div><h3>Проверка</h3><p>Правила зала отделены от картинки и покрыты тестами: пересечения по времени, размер стола, граница закрытия.</p></div>
+    <div><h3>Что здесь демо</h3><p>Ресторан и чужие брони вымышлены. Ваши брони хранятся только в этом браузере.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/tables/hall.js">Правила зала</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/tables/hall.test.mjs">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../beat/"><small>Следующий проект</small>Бит-машина</a></nav>
+</body>
+</html>

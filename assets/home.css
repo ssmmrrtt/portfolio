@@ -1,0 +1,59 @@
+:root{--page:#E27657;--word:#F6EDE1;--navy:#1F2E5C;--ink:#17203F;--accent:#FF8A66}
+body{background:var(--page);color:var(--ink)}
+.stage{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff}
+.word{position:absolute;inset:auto 0 0;height:100%;pointer-events:none;color:var(--word)}
+#word{position:absolute;left:0;white-space:nowrap;font:900 200px/1 Unbounded,sans-serif;letter-spacing:-.045em}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.nav{position:absolute;inset:0 0 auto;height:calc(58px*var(--n,1));padding:0 calc(36px*var(--n,1));display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
+.logo{font-weight:800;font-size:max(20px,calc(28px*var(--n,1)));letter-spacing:-.03em;text-decoration:none}
+.roles{display:flex;gap:4px}
+.roles button{transition:background .25s,color .25s;border:0;background:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:15px}
+.roles button:hover{background:#17203f1f}
+.roles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.talk{font-weight:700;font-size:15px;padding:8px 0}
+.intro{position:absolute;left:calc(36px*var(--n,1));top:calc(108px*var(--n,1));color:var(--ink);transition:opacity .2s;max-width:min(60vw,22em)}
+.intro h1{font-size:clamp(1.35rem,2.1vw,2rem);font-weight:800;letter-spacing:-.03em}
+.intro p{margin-top:.4em;font-size:1rem;font-weight:600}
+.stage.open .intro{opacity:0}
+.card{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 calc(38px*var(--c,1));pointer-events:none}
+.card>*{animation:in .4s cubic-bezier(.22,1,.36,1) backwards}
+.card>:nth-child(2){animation-delay:.06s}.card>:nth-child(3){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card h2{font-weight:800;letter-spacing:-.035em;font-size:max(17px,calc(31px*var(--c,1)))}
+.card p{margin-top:calc(8px*var(--c,1));font-size:max(12px,calc(15.5px*var(--c,1)));line-height:1.4;color:#ffffffe6}
+.card a{pointer-events:auto;margin-top:calc(12px*var(--c,1));background:var(--accent);color:#17203f;font-weight:800;font-size:max(13px,calc(14px*var(--c,1)));text-decoration:none;padding:max(5px,calc(8px*var(--c,1))) calc(18px*var(--c,1));border-radius:8px}
+.card a:hover{background:#fff}
+main{background:var(--word)}
+main section{padding:clamp(4rem,9vw,8rem) clamp(1.25rem,5vw,5rem)}
+h2{font-size:clamp(1.75rem,4vw,3.25rem);font-weight:800;letter-spacing:-.035em}
+.cases ol{margin-top:clamp(2rem,5vw,4rem)}
+.cases{overflow-x:clip}
+.cases li{border-top:2px solid var(--ink)}
+.cases li:last-child{border-bottom:2px solid var(--ink)}
+.cases a{display:grid;grid-template-columns:1.1fr 1.4fr .8fr;gap:.75rem clamp(1.5rem,4vw,4rem);align-items:start;padding:clamp(1.5rem,3vw,2.5rem) 0;text-decoration:none;position:relative;isolation:isolate;transition:color .25s}
+/* Подложка едет отдельно, сам текст не меняет ширину, поэтому список не прыгает */
+.cases a::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1*clamp(.75rem,2vw,2rem));background:var(--navy);transform:scaleY(0);transform-origin:bottom;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.cases a>*{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.cases a:is(:hover,:focus-visible){color:#fff}
+.cases a:is(:hover,:focus-visible)::before{transform:none}
+.cases a:is(:hover,:focus-visible) h3{transform:translateX(10px)}
+.cases h3{font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:800;letter-spacing:-.03em}
+.stack{font-weight:700}
+.about{background:var(--navy);color:#fff;display:grid;grid-template-columns:1fr 1.4fr;gap:2rem 4rem}
+.about p{max-width:60ch;font-size:1.15rem}
+.about p+p{margin-top:1.2em}
+.contact{background:#E0A93B;min-height:60svh;display:grid;align-content:center}
+.contact h2{font-size:clamp(2rem,6vw,5rem);max-width:12em}
+.contact p{margin-top:1.25rem;font-size:1.2rem}
+/* Меню контейнеров появляется, когда до него дошли клавишей Tab */
+#menu:focus-within{width:auto;height:auto;clip-path:none;left:calc(36px*var(--n,1));right:20px;bottom:16px;z-index:3;display:flex;flex-wrap:wrap;gap:6px}
+#menu button{border:0;border-radius:8px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:700}
+.no-gl #gl,.no-gl #menu{display:none}
+@media (max-width:820px){
+  .stage{max-height:max(190vw,520px)}
+  .nav{height:60px;padding:0 18px}
+  .roles{position:absolute;top:62px;left:10px}
+  .roles button{min-height:44px}
+  .intro{left:20px;top:124px;max-width:calc(100vw - 40px)}
+  .cases a,.about{grid-template-columns:1fr}
+}

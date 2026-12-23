@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Портфолио разработчика: Python, веб, данные</title>
+<meta name="description" content="Девять проектов, которые можно попробовать в браузере: боты и алгоритмы на Python, веб-интерфейсы, отчёты и сверка данных на SQL.">
+<meta property="og:title" content="Портфолио разработчика: Python, веб, данные">
+<meta property="og:description" content="Девять проектов, которые можно попробовать прямо в браузере.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#E27657">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/home.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="assets/home.js"></script>
+</head>
+<body>
+<header class="stage" id="stage">
+  <div class="word" aria-hidden="true"><span id="word">ПРОЕКТЫ</span></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <nav class="nav" aria-label="Главное меню">
+    <a class="logo" href="./">ssmmrrtt</a>
+    <div class="roles" role="group" aria-label="Направление">
+      <button type="button" data-role="python">Python</button>
+      <button type="button" data-role="web">Веб</button>
+      <button type="button" data-role="data">Данные</button>
+    </div>
+    <a class="talk" href="#contact">Связаться</a>
+  </nav>
+  <div class="intro">
+    <h1 id="headline">Python-разработчик</h1>
+    <p id="hint">Нажмите на контейнер, кран его откроет</p>
+  </div>
+  <article class="card" id="card" hidden></article>
+  <div class="sr" id="menu" role="group" aria-label="Открыть контейнер"></div>
+</header>
+
+<main>
+  <section class="cases" aria-labelledby="cases-title">
+    <h2 id="cases-title">Три проекта, которые можно потрогать</h2>
+    <ol id="cases">
+      <li data-case="bot">
+        <a href="cases/bot/">
+          <h3>Бот записи в барбершоп</h3>
+          <p>Telegram-бот сам предлагает свободное время и не даёт двоим занять один слот. На странице работает настоящий код на Python.</p>
+          <span class="stack">Python, aiogram, SQLite, pytest</span>
+        </a>
+      </li>
+      <li data-case="lamp">
+        <a href="cases/lamp/">
+          <h3>3D-конфигуратор светильников</h3>
+          <p>Покупатель собирает лампу под свой интерьер, сразу видит цену и отправляет ссылку на готовую сборку.</p>
+          <span class="stack">JavaScript, Three.js, HTML, CSS</span>
+        </a>
+      </li>
+      <li data-case="dwh">
+        <a href="cases/dwh/">
+          <h3>1С, CRM и Excel в одном хранилище</h3>
+          <p>Одни и те же стройки названы в трёх системах по-разному. Проект связывает их и сверяет суммы до копейки.</p>
+          <span class="stack">Python, PostgreSQL, SQL, OData, pytest</span>
+        </a>
+      </li>
+      <li data-case="statement">
+        <a href="cases/statement/">
+          <h3>Разбор банковской выписки</h3>
+          <p>Программа раскладывает траты по группам, находит забытые подписки и двойные списания. Файл остаётся на компьютере.</p>
+          <span class="stack">Python, csv, Decimal, pytest</span>
+        </a>
+      </li>
+      <li data-case="route">
+        <a href="cases/route/">
+          <h3>Маршрут курьера</h3>
+          <p>Расставьте адреса на карте. Алгоритм найдёт короткий путь и учтёт время, к которому ждёт клиент.</p>
+          <span class="stack">Python, алгоритмы, SVG, pytest</span>
+        </a>
+      </li>
+      <li data-case="tables">
+        <a href="cases/tables/">
+          <h3>Бронь столика на плане зала</h3>
+          <p>Гость видит свободные места на выбранный час и бронирует столик по размеру компании.</p>
+          <span class="stack">JavaScript, SVG, CSS</span>
+        </a>
+      </li>
+      <li data-case="beat">
+        <a href="cases/beat/">
+          <h3>Бит-машина</h3>
+          <p>Пять инструментов, шестнадцать шагов, точный ритм. Готовый бит можно отправить ссылкой.</p>
+          <span class="stack">JavaScript, Web Audio, CSS</span>
+        </a>
+      </li>
+      <li data-case="sales">
+        <a href="cases/sales/">
+          <h3>Отчёт о продажах на SQL</h3>
+          <p>Нажмите на город или товар, и отчёт пересчитается. Каждый запрос можно открыть, изменить и запустить.</p>
+          <span class="stack">SQL, SQLite, JavaScript, SVG</span>
+        </a>
+      </li>
+      <li data-case="stock">
+        <a href="cases/stock/">
+          <h3>Когда заказывать товар</h3>
+          <p>Модель считает страховой запас и показывает, в какой день полка опустеет без новой закупки.</p>
+          <span class="stack">JavaScript, статистика, SVG</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="about" aria-labelledby="how-title">
+    <h2 id="how-title">Как я работаю</h2>
+    <div>
+      <p>Начинаю с того, где у бизнеса теряются деньги или время: двойная запись, непонятная цена, суммы, которые не сходятся. Потом делаю самое короткое решение, которое это закрывает.</p>
+      <p>Проверяю тестами то, где ошибка дорого стоит. В работе использую Claude Code, проекты на этом сайте сделаны с его помощью. Все данные в них вымышлены.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Напишите мне на&nbsp;HeadHunter</h2>
+    <p>Отвечу в чате отклика. Код проектов открыт на <a href="https://github.com/ssmmrrtt">GitHub</a>.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1С, CRM и Excel в одном хранилище PostgreSQL</title>
+<meta name="description" content="Как связать проекты с разными названиями из 1С, CRM и Excel, загрузить суммы в PostgreSQL и сверить их с источниками. Спорные случаи можно разобрать на странице.">
+<meta name="theme-color" content="#0f0e14">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="dwh.css">
+<script type="module" src="dwh.js"></script>
+</head>
+<body>
+<div class="edge" aria-hidden="true"></div>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/dwh-demo">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="scr"><p id="from">Excel: Сев. сияние к.1</p><p id="scramble" class="big" aria-hidden="true">ЖК «Северное сияние», корпус 1</p></div>
+  <div class="lead"><h1>Одна стройка, три названия, одна сумма</h1>
+  <p>Проект собирает затраты из 1С, продажи из CRM и бюджет из Excel, приводит названия к одному виду и сверяет итоги с источниками до копейки.</p>
+  <a class="go" href="#queue-title">Разобрать спорные названия</a></div>
+</section>
+<section class="desk" aria-labelledby="queue-title">
+  <h2 id="queue-title">Решение остаётся за человеком</h2>
+  <p class="sub">Программа связывает только точные совпадения. Остальное попадает сюда вместе с суммой. Выберите проект и посмотрите, как меняется отчёт, а общий итог остаётся прежним.</p>
+  <div class="grid">
+    <div><h3 id="left" aria-live="polite"></h3><ul id="queue"></ul></div>
+    <div class="mart">
+      <table>
+        <caption>Отчёт по проектам, млн</caption>
+        <thead><tr><th scope="col">Проект</th><th scope="col">Затраты</th><th scope="col">Продажи</th><th scope="col">Бюджет</th></tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot id="foot"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="story">
+  <h2>Что происходит, когда данные ломаются</h2>
+  <div class="pair">
+    <div><h3>Правки задним числом</h3><p>Бухгалтер исправил документ за прошлый месяц. Открытый период загружается заново одной транзакцией, поэтому дублей нет, а отменённые документы исчезают.</p></div>
+    <div><h3>Пропавший документ</h3><p>В демонстрации из выгрузки 1С убран один документ. Сверка нашла его: 5 документов в источнике, 4 в хранилище, разница 3&nbsp;817&nbsp;869,11.</p></div>
+    <div><h3>Похожие имена</h3><p>ЖК «Меридиан» и БЦ «Меридиан» это разные стройки. Программа показывает обоих кандидатов и не угадывает.</p></div>
+    <div><h3>Сбой посреди загрузки</h3><p>Загрузка откатывается целиком, в отчётах остаются прежние данные.</p></div>
+    <div><h3>Проверка</h3><p>21 тест, часть сумм посчитана вручную. Весь сценарий запускается одной командой на временном PostgreSQL.</p></div>
+    <div><h3>Что здесь демо</h3><p>Все данные синтетические, выгрузка 1С имитируется файлами в формате OData. Цифры на странице взяты из реального запуска проекта, решения сохраняются только до обновления страницы.</p></div>
+  </div>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../sales/"><small>Следующий проект</small>Отчёт о продажах на SQL</a></nav>
+</body>
+</html>

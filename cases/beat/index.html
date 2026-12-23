@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бит-машина в браузере</title>
+<meta name="description" content="Пять инструментов и шестнадцать шагов. Звук создаётся в браузере, готовый ритм можно отправить ссылкой.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="beat.css">
+<script type="module" src="beat.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/beat">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <header><h1>Бит</h1><p>Включите шаги, запустите ритм и отправьте его ссылкой. Пробел включает и останавливает.</p></header>
+  <div class="deck">
+    <button type="button" id="play" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="i-play" d="M12 7l22 13-22 13z"/><path class="i-stop" d="M9 9h22v22H9z"/></svg><span>Играть</span></button>
+    <label class="tempo">Темп <output id="bpm-out"></output><input type="range" id="bpm" min="70" max="170" step="1"></label>
+    <div class="acts" id="presets" role="group" aria-label="Готовые ритмы"></div>
+    <div class="acts"><button type="button" id="clear">Очистить</button><button type="button" id="share">Скопировать ссылку</button></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="said" role="status"></p>
+</section>
+<section class="story">
+  <h2>Ни одного звукового файла</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>Показать сложный интерфейс, который отвечает мгновенно: 80 кнопок, точный звук и анимация одновременно.</p></div>
+    <div><h3>Точный ритм</h3><p>Таймеры браузера дрожат. Поэтому ноты ставятся в расписание звуковой карты заранее, с запасом в 0,1 секунды.</p></div>
+    <div><h3>Звук</h3><p>Бочка, малый, хлопок, тарелка и бас собираются из волн и шума через Web Audio. Страница не загружает записи.</p></div>
+    <div><h3>Ссылка</h3><p>Весь ритм помещается в короткий адрес. Испорченная ссылка просто откроет обычный ритм.</p></div>
+    <div><h3>Управление</h3><p>Стрелки ходят по сетке, пробел включает музыку, шаг ставится клавишей Enter. Всё работает и на телефоне.</p></div>
+    <div><h3>Проверка</h3><p>Упаковка ритма в ссылку и обратно покрыта тестами.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/beat/pattern.js">Ритм и ссылка</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/beat/beat.js">Звук и расписание</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/beat/pattern.test.mjs">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../lamp/"><small>Следующий проект</small>3D-конфигуратор светильников</a></nav>
+</body>
+</html>

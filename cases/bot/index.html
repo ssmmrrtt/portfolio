@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бот записи в барбершоп на Python</title>
+<meta name="description" content="Telegram-бот записи: сам считает свободное время и не даёт двоим занять один слот. Код на Python работает прямо на странице.">
+<meta name="theme-color" content="#17110D">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="bot.css">
+<script type="module" src="bot.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=python">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/bot">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="pole" aria-hidden="true"></div>
+  <div class="lead">
+    <h1>Запись без звонков</h1>
+    <p>Бот для барбершопа показывает только свободное время и не даёт двоим занять один час.</p>
+    <p class="try">Запишите Анну, потом переключитесь на Бориса и попробуйте занять то же время.</p>
+  </div>
+  <section class="phone" aria-label="Демонстрация бота">
+    <header>
+      <strong>Барбершоп</strong>
+      <div class="who" role="group" aria-label="Кто пишет боту">
+        <button type="button" data-user="1" aria-pressed="true">Анна</button>
+        <button type="button" data-user="2" aria-pressed="false">Борис</button>
+      </div>
+    </header>
+    <div class="chat" id="chat" role="log" aria-label="Переписка" tabindex="0"></div>
+    <div class="start" id="start">
+      <button type="button" id="run">Запустить бота</button>
+      <p id="status" role="status">Загрузит Python в браузер, около 10&nbsp;МБ</p>
+    </div>
+  </section>
+</section>
+<section class="story">
+  <h2>Простой диалог, под ним честное расписание</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>Мастер отвлекается на звонки, а запись в тетради легко продублировать. Клиент должен записаться сам, в любое время и без ожидания ответа.</p></div>
+    <div><h3>Свободное время</h3><p>Бот учитывает длительность услуги. Стрижка на 60 минут не встанет в получасовое окно и не выйдет за время закрытия.</p></div>
+    <div><h3>Двойная запись</h3><p>Перед сохранением база блокируется на запись, и время проверяется ещё раз. Второй клиент получит список оставшихся часов.</p></div>
+    <div><h3>Перезапуск</h3><p>Весь выбор хранится в самой кнопке Telegram. Если сервер перезапустится посреди диалога, клиент просто нажмёт дальше.</p></div>
+    <div><h3>Проверка</h3><p>16 тестов: полный путь записи, пересечения, прошедшее время, чужая отмена, испорченные данные кнопок и связка с aiogram.</p></div>
+    <div><h3>Что здесь демо</h3><p>Барбершоп и цены вымышлены, записи живут до закрытия вкладки. Логика та же, что запускается в Telegram: файл <code>booking.py</code>.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/bot/booking.py">Логика записи</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/bot/telegram_bot.py">Подключение к Telegram</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/bot/test_booking.py">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../statement/"><small>Следующий проект</small>Разбор банковской выписки</a></nav>
+</body>
+</html>

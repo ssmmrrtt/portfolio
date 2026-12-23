@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отчёт о продажах на SQL</title>
+<meta name="description" content="Отчёт с фильтрами, где за каждым графиком виден SQL-запрос. Запрос можно изменить и выполнить прямо в браузере.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="sales.css">
+<script src="../../assets/vendor/sql-wasm.js" defer></script>
+<script type="module" src="sales.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/sales">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <h1>Продажи</h1>
+  <div class="top"><p>Нажмите на город или товар, и отчёт пересчитается. Все цифры считает SQL.</p><div class="acts" id="chips" aria-live="polite"></div></div>
+  <dl id="kpi"></dl>
+  <div class="charts">
+    <figure class="wide"><figcaption>Выручка по месяцам, млн ₸ <button type="button" data-sql="months">Показать SQL</button></figcaption><div id="months" class="plot"></div></figure>
+    <figure><figcaption>Города, млн ₸ <button type="button" data-sql="city">Показать SQL</button></figcaption><div id="city"></div></figure>
+    <figure><figcaption>Товары, млн ₸ <button type="button" data-sql="category">Показать SQL</button></figcaption><div id="category"></div></figure>
+  </div>
+  <p id="tip" role="status" hidden></p>
+</section>
+<section class="lab" aria-labelledby="lab-title">
+  <h2 id="lab-title">Проверьте цифры сами</h2>
+  <form id="lab"><label for="sql">Запрос к таблице sales (day, city, category, units, revenue, cost)</label>
+    <textarea id="sql" rows="11" spellcheck="false"></textarea>
+    <div class="acts"><button type="submit">Выполнить</button><button type="button" id="margin">Пример: маржа</button><button type="button" id="growth">Пример: рост к прошлому месяцу</button></div>
+    <p id="state" role="status"></p></form>
+  <div class="result" id="result" tabindex="0" role="region" aria-label="Результат запроса"></div>
+</section>
+<section class="story">
+  <h2>Каждую цифру можно проверить</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>Руководитель видит цифру в отчёте и не понимает, откуда она. Начинаются споры, чей Excel правильнее.</p></div>
+    <div><h3>Решение</h3><p>За каждым графиком открывается тот самый запрос, который его построил. Его можно изменить и запустить здесь же.</p></div>
+    <div><h3>Фильтры</h3><p>Город и товар меняют условие WHERE во всех запросах сразу, поэтому графики не расходятся между собой.</p></div>
+    <div><h3>Запросы</h3><p>Группировки, доли, оконные функции и сравнение с прошлым месяцем. Примеры лежат рядом с редактором.</p></div>
+    <div><h3>Где считается</h3><p>База SQLite работает в браузере, сервера нет. Ваши запросы меняют только копию на этой странице.</p></div>
+    <div><h3>Что здесь демо</h3><p>Таблица из 7&nbsp;300 строк за 2025 год создана генератором с постоянным зерном, компания вымышлена.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/sales/data.js">Данные и запросы</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/sales/data.test.mjs">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../stock/"><small>Следующий проект</small>Когда заказывать товар</a></nav>
+</body>
+</html>

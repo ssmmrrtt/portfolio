@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маршрут курьера: алгоритм на Python</title>
+<meta name="description" content="Расставьте адреса на карте, и алгоритм на Python построит короткий маршрут с учётом времени клиентов.">
+<meta name="theme-color" content="#CDEBDD">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="route.css">
+<script type="module" src="route.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=python">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/route">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1>Курьер успеет</h1>
+    <p>Нажимайте на перекрёстки, чтобы добавить адреса. Python найдёт порядок объезда.</p>
+    <div class="acts"><button type="button" id="run">Построить маршрут</button><button type="button" id="add">Добавить адрес</button></div>
+    <p id="status" role="status">Python загрузится в браузер, около 10&nbsp;МБ</p>
+    <dl id="score"><div><dt>По порядку заказов</dt><dd id="before">0 кварталов</dd></div><div><dt>После расчёта</dt><dd id="after">ещё не считали</dd></div></dl>
+  </div>
+  <svg id="map" viewBox="-0.9 -0.9 13.8 9.8" role="img" aria-label="Карта города с адресами и маршрутом"></svg>
+  <ol id="stops" aria-label="Адреса"></ol>
+</section>
+<section class="story">
+  <h2>Сначала без опозданий, потом короче</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>Диспетчер раздаёт адреса в том порядке, в каком пришли заказы. Курьер ездит туда и обратно, а клиенты ждут.</p></div>
+    <div><h3>Алгоритм</h3><p>Каждый адрес вставляется в самое удачное место маршрута. Затем программа переставляет адреса и разворачивает участки, пока это помогает.</p></div>
+    <div><h3>Время клиента</h3><p>Опоздание важнее длины. Если клиент ждёт к сроку, курьер поедет к нему раньше, даже когда путь станет длиннее.</p></div>
+    <div><h3>Точность</h3><p>В тесте маршруты сравниваются с полным перебором на 25 случайных картах. В сумме они длиннее лучших не больше чем на 3%.</p></div>
+    <div><h3>Скорость</h3><p>Расчёт занимает доли секунды. На странице до 12 адресов, для сотен понадобится готовый решатель, например OR-Tools.</p></div>
+    <div><h3>Что здесь демо</h3><p>Город вымышлен, пробок нет, квартал курьер проезжает за 3 минуты.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/route/route.py">Алгоритм</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/route/test_route.py">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../bot/"><small>Следующий проект</small>Бот записи в барбершоп</a></nav>
+</body>
+</html>

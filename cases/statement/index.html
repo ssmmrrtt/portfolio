@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разбор банковской выписки на Python</title>
+<meta name="description" content="Вставьте выписку, и программа на Python разложит траты по группам, найдёт подписки и двойные списания прямо в браузере.">
+<meta name="theme-color" content="#F2DC9B">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="statement.css">
+<script type="module" src="statement.js"></script>
+</head>
+<body>
+<nav class="bar" aria-label="Навигация"><a href="../../?role=python">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/statement">Код на GitHub</a></nav>
+<main>
+<section class="hero">
+  <div class="lead">
+    <h1>Куда ушли деньги</h1>
+    <p>Программа читает выписку банка, находит забытые подписки и двойные списания.</p>
+    <form id="form">
+      <label for="text">Выписка: дата, описание, сумма</label>
+      <textarea id="text" spellcheck="false" rows="12"></textarea>
+      <div class="acts">
+        <button type="submit" id="run">Разобрать выписку</button>
+        <label class="file">Открыть CSV<input type="file" id="file" accept=".csv,text/csv,text/plain"></label>
+      </div>
+      <p id="status" role="status">Python загрузится в браузер, около 10&nbsp;МБ. Файл никуда не отправляется.</p>
+    </form>
+  </div>
+  <div class="printer">
+    <div class="slot" aria-hidden="true"></div>
+    <div class="feed"><section class="receipt" id="receipt" aria-label="Результат" aria-live="polite"><p class="wait">Здесь появится чек с результатом</p></section></div>
+  </div>
+</section>
+<section class="story">
+  <h2>Ни одна строка не теряется молча</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>В выписке сотни строк, и по ней трудно понять, на что ушли деньги. Мелкие подписки и повторные списания легко пропустить.</p></div>
+    <div><h3>Подписки</h3><p>Программа ищет списания раз в месяц с похожей суммой. Она заметит, если сервис поднял цену, и покажет расход за год.</p></div>
+    <div><h3>Повторы</h3><p>Одинаковые получатель, сумма и день попадают в отдельный список. Это подсказка, а решение остаётся за человеком.</p></div>
+    <div><h3>Точные деньги</h3><p>Суммы считаются в Decimal, без ошибок округления. Понимает форматы «1&nbsp;234,50&nbsp;₸» и «-1234.50».</p></div>
+    <div><h3>Плохие строки</h3><p>Если дату или сумму нельзя прочитать, программа назовёт номер строки. Попробуйте испортить пример.</p></div>
+    <div><h3>Проверка</h3><p>8 тестов. Данные в примере вымышлены. Этот же файл запускается из командной строки.</p></div>
+  </div>
+  <p class="links"><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/statement/statement.py">Код разбора</a><a href="https://github.com/ssmmrrtt/portfolio/blob/main/cases/statement/test_statement.py">Тесты</a></p>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../route/"><small>Следующий проект</small>Маршрут курьера</a></nav>
+</body>
+</html>

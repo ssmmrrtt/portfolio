@@ -1,0 +1,30 @@
+:root{--butter:#F2DC9B;--plum:#2A1520;--red:#A61E3C;--paper:#FFFDF6}
+body{background:var(--butter);color:var(--plum)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,440px);gap:clamp(2rem,7vw,7rem);padding:clamp(1rem,4vh,3rem) clamp(1.25rem,4vw,3.5rem) 0;min-height:calc(100svh - 5rem);align-items:start}
+h1{font:800 clamp(2.3rem,5.4vw,5rem)/1 Unbounded,sans-serif;letter-spacing:-.04em;color:var(--red)}
+.lead>p{margin-top:1.25rem;font-size:1.2rem;max-width:36ch}
+form{margin:2rem 0 3rem;display:grid;gap:.75rem}
+form>label{font-weight:700}
+textarea{width:100%;resize:vertical;border:2px solid var(--plum);border-radius:10px;background:#FAEFCB;padding:.9rem 1rem;font:500 1rem/1.55 "JetBrains Mono",monospace;color:var(--plum)}
+#run{background:var(--red);border-color:var(--red);color:#fff}
+#run:hover{background:var(--plum)}
+.file{position:relative}
+.file:hover{background:var(--plum);color:#fff}
+.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.file:focus-within{outline:3px solid;outline-offset:3px}
+.printer{position:relative;align-self:stretch}
+.slot{position:relative;z-index:1;height:26px;border-radius:13px;background:var(--plum);border:7px solid #57303f}
+.feed{overflow:hidden;margin:-13px 18px 0;padding-bottom:3rem}
+.receipt{background:var(--paper);padding:2.6rem 1.5rem 2.4rem;font-family:"JetBrains Mono",monospace;font-size:1rem;line-height:1.5;--z:9px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--z)) 100%}
+.wait{text-align:center;padding:3rem 0}
+.receipt h2{font-size:1.1rem;margin-top:1.6rem;padding-top:1.2rem;border-top:2px dashed #2a152066;letter-spacing:-.02em}
+.sumline{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700;font-size:1.35rem;letter-spacing:-.04em}
+.receipt li{margin-top:.75rem}
+.receipt li>span{display:flex;justify-content:space-between;gap:1rem}
+.receipt li b{white-space:nowrap}
+.receipt small{display:block;font-size:.9rem}
+.bar-line{height:8px;margin-top:4px;border-radius:0 4px 4px 0;background:var(--red);transform-origin:left;animation:grow .8s cubic-bezier(.22,1,.36,1) backwards .7s}
+@keyframes grow{from{transform:scaleX(0)}}
+.story{background:var(--red);color:#FFF6E0}
+.next{background:var(--plum);color:var(--butter)}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:0}}

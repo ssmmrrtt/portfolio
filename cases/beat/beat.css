@@ -1,0 +1,29 @@
+:root{--black:#0B0B0C;--c0:#FF5A3C;--c1:#FFC629;--c2:#FF8FC7;--c3:#3FC8F4;--c4:#5BE08A}
+body{background:var(--black);color:#fff}
+.hero{padding:0 clamp(1.25rem,4vw,3.5rem) 3.5rem}
+header{display:flex;align-items:end;justify-content:space-between;gap:1rem 3rem;flex-wrap:wrap}
+h1{font:900 clamp(4.5rem,13vw,11rem)/.82 Unbounded,sans-serif;letter-spacing:-.06em}
+header p{max-width:32ch;font-size:1.1rem}
+.deck{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center;margin:2rem 0 1.5rem}
+#play{display:flex;align-items:center;gap:.6rem;min-height:60px;padding:0 1.6rem 0 1.1rem;border:0;border-radius:12px;background:#fff;color:var(--black);font-weight:800;font-size:1.15rem;min-width:166px}
+#play svg{width:30px;height:30px}
+#play:hover{background:var(--c1)}
+.i-stop,[aria-pressed=true]>svg .i-play{display:none}[aria-pressed=true]>svg .i-stop{display:block}
+.tempo{display:grid;grid-template-columns:1fr auto;font-weight:700;width:210px}
+.tempo input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:#fff;cursor:pointer}
+.tempo output{font-variant-numeric:tabular-nums}
+.acts button:hover{background:#fff;color:var(--black)}
+.grid{display:grid;gap:8px}
+.row{--c:#fff;display:grid;grid-template-columns:104px repeat(16,minmax(0,1fr));gap:6px;align-items:stretch}
+.row:nth-child(1){--c:var(--c0)}.row:nth-child(2){--c:var(--c1)}.row:nth-child(3){--c:var(--c2)}.row:nth-child(4){--c:var(--c3)}.row:nth-child(5){--c:var(--c4)}
+.row>span{font-weight:800;align-self:center}
+.step{height:clamp(48px,8.2vh,76px);border:0;border-radius:7px;background:#26262a;padding:0;position:relative;transition:background .18s}
+.step:nth-child(8n+2),.step:nth-child(8n+3),.step:nth-child(8n+4),.step:nth-child(8n+5){background:#34343a}
+.step:hover{background:color-mix(in srgb,var(--c) 38%,#26262a)}
+.step[aria-pressed=true]{background:var(--c)}
+.step.now::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #fff}
+.step:focus-visible{outline-offset:2px;z-index:1}
+#said{min-height:1.6em;margin-top:1rem}
+.story{background:var(--c1);color:var(--black)}
+.next{background:var(--c0);color:var(--black)}
+@media (max-width:760px){.row{grid-template-columns:repeat(8,minmax(0,1fr))}.row>span{grid-column:1/-1;margin-top:.5rem}.step{height:46px}}

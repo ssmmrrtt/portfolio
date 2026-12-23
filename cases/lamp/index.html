@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-конфигуратор светильников</title>
+<meta name="description" content="Соберите подвесной светильник: форма, цвет, размер и шнур меняются в 3D, цена считается сразу, сборкой можно поделиться ссылкой.">
+<meta name="theme-color" content="#D8CCC4">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="lamp.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="lamp.js"></script>
+</head>
+<body>
+<main>
+<section class="shop" id="shop">
+  <nav class="bar" aria-label="Навигация"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/lamp">Код на GitHub</a></nav>
+  <p class="mark" aria-hidden="true">свет</p>
+  <canvas id="view" role="img" aria-label="Трёхмерный вид светильника"></canvas>
+  <form class="panel" id="form">
+    <h1>Соберите свой светильник</h1>
+    <fieldset><legend>Форма</legend><div class="options" id="shapes"></div></fieldset>
+    <fieldset><legend>Цвет</legend><div class="options colors" id="colors"></div></fieldset>
+    <label>Диаметр <output id="size-out"></output><input type="range" name="size"></label>
+    <label>Длина шнура <output id="cord-out"></output><input type="range" name="cord"></label>
+    <label>Количество <output id="count-out"></output><input type="range" name="count"></label>
+    <div class="sum" aria-live="polite"><strong id="total"></strong><span id="detail"></span></div>
+    <div class="acts"><button type="button" id="share">Скопировать ссылку</button><button type="button" id="light" aria-pressed="true">Свет</button></div>
+    <p id="said" role="status"></p>
+  </form>
+</section>
+<section class="story">
+  <h2>Покупатель видит вещь и цену до разговора с менеджером</h2>
+  <div class="pair">
+    <div><h3>Задача</h3><p>У одной лампы сотни сочетаний формы, цвета и размера. Сфотографировать все нельзя, а цену приходится уточнять в переписке.</p></div>
+    <div><h3>Решение</h3><p>Модель строится из параметров прямо в браузере. Готовые 3D-файлы не загружаются, поэтому новый размер появляется мгновенно.</p></div>
+    <div><h3>Ссылка на сборку</h3><p>Все параметры лежат в адресе страницы. Ссылку можно отправить менеджеру, и он откроет ту же лампу. Испорченные значения заменяются обычными.</p></div>
+    <div><h3>Доступность</h3><p>Всё управляется с клавиатуры, движение отключается по системной настройке. Если 3D недоступно, выбор и расчёт цены продолжают работать.</p></div>
+    <div><h3>Проверка</h3><p>Расчёт цены отделён от картинки и покрыт тестами: надбавки, порог скидки, восстановление из ссылки.</p></div>
+    <div><h3>Что здесь демо</h3><p>Магазин и цены вымышлены, корзины и оплаты нет.</p></div>
+  </div>
+</section>
+</main>
+<nav aria-label="Следующий проект"><a class="next" href="../tables/"><small>Следующий проект</small>Бронь столика на плане зала</a></nav>
+</body>
+</html>
