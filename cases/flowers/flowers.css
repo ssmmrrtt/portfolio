@@ -1,0 +1,58 @@
+@font-face{font-family:"Yeseva One";src:url(../../assets/fonts/yeseva-one-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Yeseva One";src:url(../../assets/fonts/yeseva-one-cyrillic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Shantell Sans";src:url(../../assets/fonts/shantell-sans-latin.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Shantell Sans";src:url(../../assets/fonts/shantell-sans-cyrillic.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--pink:#FF7FAE;--leaf:#0C3B2A;--butter:#FFE27A;--foot:#0C3B2A;--foot-ink:#FFE3EE;--r:14px}
+body{background:var(--pink);color:var(--leaf)}
+h1,h2,.name{font-family:"Yeseva One",Manrope,serif;font-weight:400;letter-spacing:-.02em}
+::selection{background:var(--leaf);color:var(--butter)}
+.go{background:var(--leaf);color:#fff}
+.go:hover{background:var(--butter);color:var(--leaf)}
+.bunch{position:relative;min-height:max(100svh,700px);overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);padding-top:4.5rem}
+.bunch h1{text-align:center;font-size:min(23vw,34svh);line-height:.86;letter-spacing:-.04em}
+.fan{position:relative;height:min(50svh,520px);margin-top:-7svh;--w:clamp(150px,19vw,270px);--a:11deg}
+.fan button{position:absolute;left:50%;bottom:4%;width:var(--w);aspect-ratio:3/4;margin-left:calc(var(--w)/-2);padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--leaf);transform-origin:50% 300%;transform:rotate(calc(var(--i)*var(--a)));transition:transform .8s cubic-bezier(.22,1,.36,1),box-shadow .5s;box-shadow:0 10px 26px #7d0f3b40}
+.fan img{width:100%;height:100%;object-fit:cover}
+.fan button:hover{transform:rotate(calc(var(--i)*var(--a))) translateY(-5%)}
+.fan [aria-pressed=true]{z-index:2;transform:rotate(calc(var(--i)*var(--a))) translateY(-13%) scale(1.06);box-shadow:0 26px 50px #7d0f3b73}
+.fan.closed button{transform:rotate(0) translateY(35%)}
+.fan button:focus-visible{outline:4px solid var(--leaf)}
+.pick{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:1rem clamp(1.5rem,4vw,4rem);padding:1.25rem clamp(1.25rem,4vw,3.5rem) 1.75rem;background:var(--butter)}
+.pick h2{font-size:clamp(1.7rem,3vw,2.7rem)}
+.pick p{margin-top:.25rem;font-weight:600}
+.sizes{display:flex;gap:.4rem}
+.sizes button{min-height:52px;padding:0 1.1rem;border:2px solid var(--leaf);border-radius:99px;background:none;font-weight:700;transition:background .25s,color .25s}
+.sizes button:hover:not([aria-pressed=true]){background:#ffffff80}
+.sizes [aria-pressed=true]{background:var(--leaf);color:#fff}
+.card{background:var(--leaf);color:#FFE3EE;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding:clamp(4rem,9vw,8rem) clamp(1.25rem,4vw,3.5rem)}
+.post{display:grid;grid-template-columns:1fr 1.1fr;background:#fff;color:#23306B;aspect-ratio:3/2;transform:rotate(-2.5deg);box-shadow:0 30px 60px #00000059;overflow:hidden}
+.post img{width:100%;height:100%;object-fit:cover}
+.post p{align-self:center;padding:1.25rem clamp(1rem,2vw,2rem);font:500 clamp(1rem,1.9vw,1.75rem)/1.35 "Shantell Sans",cursive;overflow-wrap:anywhere}
+.card form{display:grid;gap:1.25rem}
+.card h2,.care h2{font-size:clamp(2.2rem,4.6vw,4.2rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.card input{color-scheme:dark}
+.card .go{background:var(--pink);color:var(--leaf)}
+.card .go:hover{background:var(--butter)}
+#done:not(:empty){font-weight:700}
+.care{display:grid;grid-template-columns:1.3fr 1fr;gap:0 clamp(2rem,5vw,5rem);align-items:center}
+.care img{width:100%;height:100%;object-fit:cover}
+.care .open:first-child{grid-row:1/3;min-height:90svh}
+.care div{padding:clamp(3rem,6vw,6rem) clamp(1.25rem,4vw,3.5rem) 2rem 0}
+.care li{margin-top:1.1rem;font-size:1.2rem;font-weight:600;max-width:28em}
+.care .hands{aspect-ratio:3/2;height:auto}
+@media (max-width:900px){
+  .pick{grid-template-columns:1fr auto}
+  .pick>div:first-child{grid-column:1/-1}
+  .card,.care{grid-template-columns:minmax(0,1fr)}
+  .care .open:first-child{min-height:0;grid-row:auto}
+  .care div{padding:3rem 1.25rem}
+}
+@media (max-width:560px){
+  .bunch h1{font-size:25vw;margin-top:1rem}
+  .fan{--w:46vw;--a:5.5deg;height:46svh;margin-top:0}
+  .pick{padding-bottom:1.25rem;grid-template-columns:minmax(0,1fr)}
+  .sizes button{padding:0 .85rem}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .pick .go{padding:0 1.1rem}
+}

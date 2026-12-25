@@ -3,123 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Портфолио разработчика: Python, веб, данные</title>
-<meta name="description" content="Девять проектов, которые можно попробовать в браузере: боты и алгоритмы на Python, веб-интерфейсы, отчёты и сверка данных на SQL.">
-<meta property="og:title" content="Портфолио разработчика: Python, веб, данные">
-<meta property="og:description" content="Девять проектов, которые можно попробовать прямо в браузере.">
+<title>Портфолио разработчика: сайты, Python, данные</title>
+<meta name="description" content="Тринадцать проектов, которые можно попробовать в браузере: сайты для кафе и ресторанов, программы на Python, интерактивные страницы, расчёты на SQL.">
+<meta property="og:title" content="Портфолио разработчика: сайты, Python, данные">
+<meta property="og:description" content="Тринадцать проектов, которые можно попробовать прямо в браузере.">
 <meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#E27657">
+<meta name="theme-color" content="#07080A">
 <link rel="icon" href="assets/icon.svg">
-<link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/well.webp" as="image" crossorigin>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/home.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script type="module" src="assets/home.js"></script>
 </head>
 <body>
-<header class="stage" id="stage">
-  <div class="word" aria-hidden="true"><span id="word">ПРОЕКТЫ</span></div>
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <nav class="nav" aria-label="Главное меню">
-    <a class="logo" href="./">ssmmrrtt</a>
-    <div class="roles" role="group" aria-label="Направление">
-      <button type="button" data-role="python">Python</button>
-      <button type="button" data-role="web">Веб</button>
-      <button type="button" data-role="data">Данные</button>
+<header class="track" id="track">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <nav class="nav" aria-label="Главное меню">
+      <a class="logo" href="./">ssmmrrtt</a>
+      <div class="roles" role="group" aria-label="Направление">
+        <button type="button" data-role="sites">Сайты</button>
+        <button type="button" data-role="python">Python</button>
+        <button type="button" data-role="web">Веб</button>
+        <button type="button" data-role="data">Данные</button>
+      </div>
+      <a href="#contact">Связаться</a>
+    </nav>
+    <div class="intro" id="intro">
+      <h1 id="headline">Frontend-разработчик</h1>
+      <p><span>Тринадцать проектов, которые работают прямо в браузере.</span><span>Листайте вниз, чтобы войти</span></p>
     </div>
-    <a class="talk" href="#contact">Связаться</a>
-  </nav>
-  <div class="intro">
-    <h1 id="headline">Python-разработчик</h1>
-    <p id="hint">Нажмите на контейнер, кран его откроет</p>
+    <p class="cap" id="cap" aria-hidden="true"><b></b><span></span><a href="#cases-title" tabindex="-1">Открыть проект</a></p>
+    <span class="tip" id="tip" aria-hidden="true"></span>
+    <div class="light" id="light"></div>
   </div>
-  <article class="card" id="card" hidden></article>
-  <div class="sr" id="menu" role="group" aria-label="Открыть контейнер"></div>
 </header>
 
 <main>
   <section class="cases" aria-labelledby="cases-title">
-    <h2 id="cases-title">Три проекта, которые можно потрогать</h2>
+    <h2 id="cases-title">Все работы</h2>
     <ol id="cases">
-      <li data-case="bot">
-        <a href="cases/bot/">
-          <h3>Бот записи в барбершоп</h3>
-          <p>Telegram-бот сам предлагает свободное время и не даёт двоим занять один слот. На странице работает настоящий код на Python.</p>
-          <span class="stack">Python, aiogram, SQLite, pytest</span>
+      <li data-case="cafe">
+        <a href="cases/cafe/">
+          <span class="frame"><img src="assets/shots/cafe.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Кофейня «Полдень»</h3>
+          <p>Кофе закручивается под прокрутку, а напитки едут каруселью. Заказ собирается тут же.</p>
         </a>
       </li>
-      <li data-case="lamp">
-        <a href="cases/lamp/">
-          <h3>3D-конфигуратор светильников</h3>
-          <p>Покупатель собирает лампу под свой интерьер, сразу видит цену и отправляет ссылку на готовую сборку.</p>
-          <span class="stack">JavaScript, Three.js, HTML, CSS</span>
+      <li data-case="grill">
+        <a href="cases/grill/">
+          <span class="frame"><img src="assets/shots/grill.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Ресторан «Угли»</h3>
+          <p>Огонь виден сквозь буквы названия. Прокрутите страницу, и вы окажетесь внутри печи.</p>
         </a>
       </li>
-      <li data-case="dwh">
-        <a href="cases/dwh/">
-          <h3>1С, CRM и Excel в одном хранилище</h3>
-          <p>Одни и те же стройки названы в трёх системах по-разному. Проект связывает их и сверяет суммы до копейки.</p>
-          <span class="stack">Python, PostgreSQL, SQL, OData, pytest</span>
+      <li data-case="peak">
+        <a href="cases/peak/">
+          <span class="frame"><img src="assets/shots/peak.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Домики «Высоко»</h3>
+          <p>Дом собирается на скале, пока вы листаете: от чертежа до тёплых окон. Стоимость отдыха считается сразу.</p>
         </a>
       </li>
-      <li data-case="statement">
-        <a href="cases/statement/">
-          <h3>Разбор банковской выписки</h3>
-          <p>Программа раскладывает траты по группам, находит забытые подписки и двойные списания. Файл остаётся на компьютере.</p>
-          <span class="stack">Python, csv, Decimal, pytest</span>
+      <li data-case="flowers">
+        <a href="cases/flowers/">
+          <span class="frame"><img src="assets/shots/flowers.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Цветы «Охапка»</h3>
+          <p>Букеты раскрываются веером, а открытка меняется, пока вы печатаете текст.</p>
         </a>
       </li>
-      <li data-case="route">
-        <a href="cases/route/">
-          <h3>Маршрут курьера</h3>
-          <p>Расставьте адреса на карте. Алгоритм найдёт короткий путь и учтёт время, к которому ждёт клиент.</p>
-          <span class="stack">Python, алгоритмы, SVG, pytest</span>
+      <li data-case="barber">
+        <a href="cases/barber/">
+          <span class="frame"><img src="assets/shots/barber.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Барбершоп «Бритва»</h3>
+          <p>Вы входите с улицы и доходите до кресла. Свободное время ищет Python, а запись печатается чеком.</p>
         </a>
       </li>
-      <li data-case="tables">
-        <a href="cases/tables/">
-          <h3>Бронь столика на плане зала</h3>
-          <p>Гость видит свободные места на выбранный час и бронирует столик по размеру компании.</p>
-          <span class="stack">JavaScript, SVG, CSS</span>
+      <li data-case="nomad">
+        <a href="cases/nomad/">
+          <span class="frame"><img src="assets/shots/nomad.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Кочевник</h3>
+          <p>Небо рвётся, как бумага, и за ним видно каждое место. Python собирает круг из Алматы под ваши километры.</p>
         </a>
       </li>
-      <li data-case="beat">
-        <a href="cases/beat/">
-          <h3>Бит-машина</h3>
-          <p>Пять инструментов, шестнадцать шагов, точный ритм. Готовый бит можно отправить ссылкой.</p>
-          <span class="stack">JavaScript, Web Audio, CSS</span>
+      <li data-case="tint">
+        <a href="cases/tint/">
+          <span class="frame"><img src="assets/shots/tint.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Оттенок</h3>
+          <p>Python находит главные цвета снимка и раскладывает их веером, как в магазине красок. Можно загрузить своё фото.</p>
         </a>
       </li>
-      <li data-case="sales">
-        <a href="cases/sales/">
-          <h3>Отчёт о продажах на SQL</h3>
-          <p>Нажмите на город или товар, и отчёт пересчитается. Каждый запрос можно открыть, изменить и запустить.</p>
-          <span class="stack">SQL, SQLite, JavaScript, SVG</span>
+      <li data-case="garage">
+        <a href="cases/garage/">
+          <span class="frame"><img src="assets/shots/garage.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Гараж</h3>
+          <p>Соберите вечер за рулём классики: машина, свет, время и свой номер. Цена меняется сразу.</p>
         </a>
       </li>
-      <li data-case="stock">
-        <a href="cases/stock/">
-          <h3>Когда заказывать товар</h3>
-          <p>Модель считает страховой запас и показывает, в какой день полка опустеет без новой закупки.</p>
-          <span class="stack">JavaScript, статистика, SVG</span>
+      <li data-case="depth">
+        <a href="cases/depth/">
+          <span class="frame"><img src="assets/shots/depth.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Глубина</h3>
+          <p>Прокрутка опускает с поверхности моря на тысячу метров, мимо рифа, черепахи и медуз.</p>
+        </a>
+      </li>
+      <li data-case="frame">
+        <a href="cases/frame/">
+          <span class="frame"><img src="assets/shots/frame.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Кадр</h3>
+          <p>Планета из фотографий. Её можно крутить, а можно влететь внутрь.</p>
+        </a>
+      </li>
+      <li data-case="season">
+        <a href="cases/season/">
+          <span class="frame"><img src="assets/shots/season.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Сезон</h3>
+          <p>Фотография фрукта обрезана по графику цен. Сразу видно, в каком месяце покупать.</p>
+        </a>
+      </li>
+      <li data-case="homes">
+        <a href="cases/homes/">
+          <span class="frame"><img src="assets/shots/homes.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Квадрат</h3>
+          <p>Город на закате отъезжает в окно комнаты, и появляются квартиры. Каждый фильтр становится запросом SQL.</p>
+        </a>
+      </li>
+      <li data-case="bake">
+        <a href="cases/bake/">
+          <span class="frame"><img src="assets/shots/bake.webp" width="1200" height="750" alt="" loading="lazy"></span>
+          <h3>Сколько печь</h3>
+          <p>Утро пекаря от куска масла до витрины. В конце модель считает, сколько круассанов испечь.</p>
         </a>
       </li>
     </ol>
   </section>
 
-  <section class="about" aria-labelledby="how-title">
+  <section class="how" aria-labelledby="how-title">
     <h2 id="how-title">Как я работаю</h2>
     <div>
-      <p>Начинаю с того, где у бизнеса теряются деньги или время: двойная запись, непонятная цена, суммы, которые не сходятся. Потом делаю самое короткое решение, которое это закрывает.</p>
-      <p>Проверяю тестами то, где ошибка дорого стоит. В работе использую Claude Code, проекты на этом сайте сделаны с его помощью. Все данные в них вымышлены.</p>
+      <p>Начинаю с того, где у бизнеса теряются деньги или время: двойная запись, непонятная цена, лишние списания. Потом делаю самое короткое решение, которое это закрывает.</p>
+      <p>Проверяю тестами то, где ошибка дорого стоит. В работе использую Claude Code, проекты на этом сайте сделаны с его помощью. Заведения и цены в них вымышлены.</p>
     </div>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title">Напишите мне на&nbsp;HeadHunter</h2>
-    <p>Отвечу в чате отклика. Код проектов открыт на <a href="https://github.com/ssmmrrtt">GitHub</a>.</p>
+    <h2 id="contact-title">Напишите мне</h2>
+    <ul class="ways">
+      <li><a class="hh" href="https://almaty.hh.kz/resume/dd740431ff1165ea1d0039ed1f353354676f75" target="_blank" rel="noopener">
+        <span class="art" aria-hidden="true"><span class="sheet back"></span><span class="sheet"><i class="face"><svg viewBox="0 0 24 24"><path d="M12 12a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2Zm-9 12c0-5.4 3.8-9.2 9-9.2s9 3.8 9 9.2Z"/></svg></i><i class="l a"></i><i class="l b"></i><i class="tags"><em>Python</em><em>SQL</em><em>JavaScript</em></i><i class="l"></i><i class="l"></i><i class="l c"></i><i class="l"></i><i class="l b"></i></span></span>
+        <span class="mark" aria-hidden="true">hh</span>
+        <b>HeadHunter</b>
+        <span class="act">Открыть резюме</span>
+      </a></li>
+      <li><a class="tg" href="https://t.me/aprociasea" target="_blank" rel="noopener">
+        <span class="art" aria-hidden="true"><svg class="sky" viewBox="0 0 400 300"><defs>
+<linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8efff"/></linearGradient>
+<linearGradient id="p2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9fd2f5"/><stop offset="1" stop-color="#5aa9dd"/></linearGradient></defs>
+<g class="cloud" fill="#fff"><path opacity=".26" transform="translate(84 -34)" d="M28 92c0-15 12-25 26-24 5-15 19-23 34-20 13 2 22 12 24 24 14-1 24 8 24 20H28Z"/><path opacity=".2" transform="translate(28 -46)" d="M262 268c0-13 10-21 22-21 5-13 17-19 29-17 11 2 19 10 21 21 13-1 21 7 21 17Z"/></g>
+<path class="trail" d="M44 188c40 12 80-2 90-34 7-25-27-33-33-11-8 31 46 36 88 6"/>
+<g class="plane"><path fill="url(#p1)" d="M372 44 172 128l62 24Z"/><path fill="url(#p2)" d="M372 44 234 152l10 58Z"/><path fill="#3f8fc6" d="m244 210 28-41-38-17Z"/><path fill="url(#p1)" d="M372 44 262 164l60 26Z"/></g></svg></span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>
+        <b>Telegram</b>
+        <span class="act">Написать @aprociasea</span>
+      </a></li>
+      <li><a class="wa" href="https://wa.me/77025291369" target="_blank" rel="noopener">
+        <span class="art" aria-hidden="true"><span class="say in">Здравствуйте! Видели ваше портфолио<small>10:24</small></span><span class="say out">Добрый день! Спасибо, что заглянули<small>10:25 <svg class="tick" viewBox="0 0 22 12"><path d="m1 6.5 4 4L14 1M9.5 9l1.5 1.5L20.5 1"/></svg></small></span><span class="say in dots"><i></i><i></i><i></i></span></span>
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+        <b>WhatsApp</b>
+        <span class="act">Начать чат</span>
+      </a></li>
+    </ul>
+    <p>Код проектов открыт на <a href="https://github.com/ssmmrrtt">GitHub</a>.</p>
   </section>
 </main>
 </body>

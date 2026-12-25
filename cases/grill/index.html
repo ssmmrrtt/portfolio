@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ресторан «Угли»</title>
+<meta name="description" content="Сайт ресторана на живом огне: огонь раскрывается из названия при прокрутке, бронь стола.">
+<meta property="og:title" content="Ресторан «Угли»">
+<meta property="og:description" content="Сайт ресторана на живом огне: огонь раскрывается из названия при прокрутке, бронь стола.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/grill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0504">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="fire.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="grill.css">
+<script type="module" src="grill.js"></script>
+</head>
+<body>
+<header class="top"><a class="name" href="./">Угли</a><a class="hide" href="#food">Меню</a><a href="#book">Забронировать</a><a class="hide" href="../../?role=sites">Все проекты</a></header>
+<main>
+<section class="blaze" id="blaze">
+  <div class="view">
+    <img src="fire.webp" width="2000" height="1334" alt="Живой огонь в дровяной печи">
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <div class="claim" id="claim"><h1>Всё, что вы едите, прошло через огонь</h1><a class="go" href="#book">Забронировать стол</a></div>
+    <div class="mask" id="mask" aria-hidden="true"><span>У<b id="stem">Г</b>ЛИ</span></div>
+    <p class="cue" id="cue">Ресторан на живом огне. Листайте вниз</p>
+  </div>
+</section>
+<section class="food" id="food" aria-labelledby="food-title">
+  <h2 id="food-title" class="sr">Меню</h2>
+  <article><img src="tomahawk.webp" width="1800" height="1013" loading="lazy" alt="Томагавк на решётке над открытым пламенем"><div><h3>Томагавк</h3><p>Говядина на кости, сорок минут над углями и десять минут покоя. На двоих.</p><strong>32 000 ₸</strong></div></article>
+  <article><img src="shank.webp" width="1800" height="1197" loading="lazy" alt="Голень ягнёнка с овощами в чёрной тарелке"><div><h3>Голень ягнёнка</h3><p>Томится в печи ночь, подаётся с печёными овощами и соком от мяса.</p><strong>11 500 ₸</strong></div></article>
+  <article><img src="scallop.webp" width="1800" height="1800" loading="lazy" alt="Повар поливает соусом блюдо на белой тарелке"><div><h3>Телятина и фондан</h3><p>Картофель томим в масле, соус доливаем уже за столом.</p><strong>9 800 ₸</strong></div></article>
+  <article><img src="dessert.webp" width="1300" height="1950" loading="lazy" alt="Шоколадный десерт с малиной и сахарной пудрой"><div><h3>Шоколад из печи</h3><p>Тёплый внутри, с малиной и щепоткой дымной соли.</p><strong>4 900 ₸</strong></div></article>
+</section>
+<section class="chef">
+  <img class="open" src="chef.webp" width="1200" height="800" loading="lazy" alt="Повар работает у открытого огня">
+  <div><h2>Кухня открыта, огонь видно из зала</h2><p>Газа здесь нет. Дрова яблони и саксаула разжигаем в три часа дня, к шести они превращаются в ровный жар. Тогда мы открываем двери.</p></div>
+</section>
+<section class="book" id="book">
+  <img src="hall.webp" width="1800" height="1200" loading="lazy" alt="Вечерний зал ресторана с тёплым светом ламп">
+  <form id="form">
+    <h2>Вечер у огня</h2>
+    <label class="field">День<input type="date" id="day" required></label>
+    <label class="field">Время<select id="time"></select></label>
+    <label class="field">Гостей<select id="guests"></select></label>
+    <label class="field">Имя<input id="name" required maxlength="40" autocomplete="off"></label>
+    <button class="go">Забронировать</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=sites">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/grill">Код на GitHub</a><a href="../peak/">Дальше: домики «Высоко»</a></nav>
+</footer>
+</body>
+</html>

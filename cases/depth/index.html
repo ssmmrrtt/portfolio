@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Глубина: погружение прокруткой</title>
+<meta name="description" content="Прокрутка опускает вас с поверхности моря на тысячу метров.">
+<meta property="og:title" content="Глубина: погружение прокруткой">
+<meta property="og:description" content="Прокрутка опускает вас с поверхности моря на тысячу метров.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/depth.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#02040F">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="wave.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="depth.css">
+<script type="module" src="depth.js"></script>
+</head>
+<body>
+<header class="top"><a class="name" href="./">Глубина</a><a href="../../?role=web">Все проекты</a></header>
+<main class="dive">
+  <div class="water" aria-hidden="true">
+    <img src="wave.webp" alt="">
+    <img src="reef.webp" alt="">
+    <img src="turtle.webp" alt="">
+    <img src="bubbles.webp" alt="">
+    <img src="jelly.webp" alt="">
+    <img src="abyss.webp" alt="">
+    <div class="meter"><output id="meter" aria-live="off">0 м</output></div>
+  </div>
+  <section data-depth="0"><div><h1>Глубина</h1><p>Прокручивайте вниз. Каждый экран опускает вас глубже.</p></div></section>
+  <section data-depth="12"><div><h2>12 м</h2><p>Света ещё много, поэтому риф цветной и шумный.</p></div></section>
+  <section data-depth="30"><div><h2>30 м</h2><p>Черепаха пришла за рыбой. Вы ей не интересны.</p></div></section>
+  <section data-depth="90"><div><h2>90 м</h2><p>Красного цвета тут уже нет, вода его забрала.</p></div></section>
+  <section data-depth="400"><div><h2>400 м</h2><p>Сумерки. Днём здесь видно не больше, чем на суше ночью.</p></div></section>
+  <section data-depth="1000"><div><h2>1000 м</h2><p>Солнце сюда не доходит. Весь свет делают те, кто здесь живёт.</p><button class="go" id="up" type="button">Всплыть</button></div></section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/depth">Код на GitHub</a><a href="../frame/">Дальше: «Кадр»</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+:root{--foot:#02040F;--foot-ink:#DCEBFF;--r:99px}
+html{background:#02040F;scrollbar-color:#6FA8FF #02040F}
+body{background:#02040F;color:#fff}
+h1,h2,.name{font-family:Unbounded,Manrope,sans-serif;font-weight:300;letter-spacing:-.05em}
+.top{z-index:9}
+.top .name{font-weight:500}
+.water{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-bottom:-100vh;margin-bottom:-100svh}
+.water img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity,transform}
+.water::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02040F99,#02040F1a 65%),linear-gradient(#02040F66,#0000 25%)}
+/* Медуза стоит правее, чтобы текст её не закрывал */
+.water img:last-of-type{width:124%;max-width:none}
+.dive section{position:relative;z-index:2;height:130vh;display:flex;align-items:center;padding:0 clamp(1.25rem,4vw,3.5rem)}
+.dive section>div{max-width:min(78vw,46rem)}
+.dive h1{font-size:clamp(2.6rem,7.6vw,7.4rem);line-height:1}
+.dive h2{font-size:clamp(3rem,10vw,9.5rem);line-height:1;font-variant-numeric:tabular-nums}
+.dive p{margin-top:1.4rem;font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:600;max-width:27em}
+.meter{position:absolute;z-index:3;right:clamp(1rem,4vw,3.5rem);top:18%;bottom:14%;width:2px;background:#ffffff59}
+.meter output{position:absolute;right:0;top:0;transform:translateY(-50%);padding:.45rem .9rem;border-radius:99px;background:#fff;color:#04103a;font:600 1.05rem Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.go{background:#fff;color:#04103a;margin-top:2rem}.go:hover{background:#9CC4FF}
+.inside{position:relative;z-index:4}
+.tail{position:relative}
+@media (max-width:760px){.dive section>div{max-width:calc(100% - 5.5rem)}.dive h2{font-size:clamp(2.6rem,13vw,4rem)}}
+@media (max-width:380px){.dive h1{font-size:2.2rem}}

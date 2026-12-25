@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сезон: когда покупать фрукты</title>
+<meta name="description" content="График цен, вырезанный из фотографии фрукта.">
+<meta property="og:title" content="Сезон: когда покупать фрукты">
+<meta property="og:description" content="График цен, вырезанный из фотографии фрукта.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/season.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD6D3">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="strawberry.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="season.css">
+<script type="module" src="season.js"></script>
+</head>
+<body>
+<header class="top"><a class="name" href="./">Сезон</a><a href="../../?role=data">Все проекты</a></header>
+<main>
+  <section class="year">
+    <div class="head"><h1>Покупайте, когда дёшево</h1><p id="said" role="status"></p></div>
+    <div class="kinds" id="kinds" role="group" aria-label="Фрукт"></div>
+    <div class="chart"><div class="fill" id="fill"></div><div class="months" id="months" role="group" aria-label="Цена по месяцам"></div></div>
+  </section>
+  <section class="data"><h2>Те же цены в таблице</h2><div class="scroll" tabindex="0" role="region" aria-label="Таблица цен"><table><caption class="sr">Тенге за килограмм по месяцам</caption><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/season">Код на GitHub</a><a href="../bake/">Дальше: «Сколько печь»</a></nav>
+</footer>
+</body>
+</html>

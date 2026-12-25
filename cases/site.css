@@ -1,0 +1,25 @@
+/* Общее для сайтов заведений: шапка, форма, подвал. Цвета и характер задаёт сама страница */
+body{overflow-x:clip}
+img{display:block;max-width:100%}
+.top{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.25rem);padding:1rem clamp(1.25rem,4vw,3.5rem);font-weight:700}
+.top a{padding:.6rem 0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top .name{margin-right:auto;font-size:1.5rem;line-height:1}
+.field{display:grid;gap:.4rem;font-weight:700}
+.field :is(input,select,textarea){width:100%;min-height:52px;padding:.7rem .9rem;font-family:inherit;font-size:inherit;border:2px solid currentColor;border-radius:var(--r,10px);background:transparent;font-weight:600}
+.field textarea{resize:vertical;min-height:7rem}
+.field option{color:#111;background:#fff}
+.go{min-height:56px;padding:0 1.6rem;border:0;border-radius:var(--r,10px);font-weight:800;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .25s,color .25s}
+.inside{padding:1.5rem clamp(1.25rem,4vw,3.5rem);background:var(--foot);color:var(--foot-ink)}
+.inside nav{display:flex;flex-wrap:wrap;gap:.25rem 2rem;font-weight:700}
+.inside nav a{padding:.6rem 0}
+@media (max-width:760px){
+  .top .hide{display:none}
+}
+/* Фотографии раскрываются при прокрутке. Без поддержки они просто стоят на месте */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .open{animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+  }
+}
+@keyframes open{from{clip-path:inset(18% 14% 0 14%)}to{clip-path:inset(0)}}

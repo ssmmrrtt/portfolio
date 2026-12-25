@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Барбершоп «Бритва»</title>
+<meta name="description" content="Сайт барбершопа: прокрутка ведёт с улицы к креслу, свободное время считает Python.">
+<meta property="og:title" content="Барбершоп «Бритва»">
+<meta property="og:description" content="Сайт барбершопа: прокрутка ведёт с улицы к креслу, свободное время считает Python.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/barber.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141821">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="walk/0.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="barber.css">
+<script type="module" src="barber.js"></script>
+</head>
+<body>
+<header class="top"><a class="name" href="./">Бритва</a><a class="hide" href="#cuts">Стрижки</a><a href="#book">Записаться</a><a class="hide" href="../../?role=python">Все проекты</a></header>
+<main>
+  <section class="walk" id="walk">
+    <div class="room">
+      <canvas id="film" width="1440" height="810" role="img" aria-label="Проход с улицы через открытые двери барбершопа к креслу, где мастер бреет гостя"></canvas>
+      <video id="chair" src="chair.mp4" poster="chair.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <h1 id="word">Бритва</h1>
+      <p class="cue" id="cue">Заходите</p>
+      <div class="ready" id="ready"><p>Кресло свободно</p><a class="go" href="#book">Выбрать время</a></div>
+    </div>
+  </section>
+  <div class="sheet">
+    <section class="story">
+      <h2>Бритьё, ради которого выключают телефон</h2>
+      <video id="razor" src="razor.mp4" poster="razor.webp" muted loop playsinline preload="none" aria-label="Мастер проводит опасной бритвой по щеке в пене"></video>
+      <div><p>Горячее полотенце, пена, взбитая вручную, и опасная бритва. Полчаса, за которые никто ни о чём не спросит.</p><p>Лезвие новое для каждого гостя. Машинки и ножницы проходят дезинфекцию сразу после стрижки.</p></div>
+    </section>
+    <section class="cuts" id="cuts">
+      <h2>С чем уходят</h2>
+      <ul>
+        <li><img src="slick.webp" width="700" height="875" loading="lazy" alt="Мужчина в профиль, волосы зачёсаны назад"><h3>Назад</h3><p>Длина до воротника, укладка пастой</p></li>
+        <li><img src="buzz.webp" width="700" height="875" loading="lazy" alt="Короткая стрижка машинкой, вид сзади"><h3>Под машинку</h3><p>Плавный переход к вискам</p></li>
+        <li><img src="mullet.webp" width="700" height="875" loading="lazy" alt="Маллет с короткими висками, вид сбоку"><h3>Маллет</h3><p>Чёлка и длинный затылок</p></li>
+        <li><img src="curly.webp" width="700" height="875" loading="lazy" alt="Кудрявые волосы с аккуратными висками"><h3>Кудри</h3><p>Форма ножницами, без машинки</p></li>
+      </ul>
+    </section>
+    <form class="book" id="form">
+      <h2 id="book">Запись</h2>
+      <div class="ask">
+        <fieldset class="jobs"><legend>Услуга</legend>
+          <label><input type="radio" name="job" value="cut" checked><b>Стрижка</b><span>Час</span><i>6 000 ₸</i></label>
+          <label><input type="radio" name="job" value="beard"><b>Борода</b><span>Полчаса</span><i>3 500 ₸</i></label>
+          <label><input type="radio" name="job" value="full"><b>Всё сразу</b><span>Полтора часа</span><i>8 500 ₸</i></label>
+        </fieldset>
+        <fieldset><legend>Мастер</legend><div class="seg"><label><input type="radio" name="master" value="oleg" checked>Олег</label><label><input type="radio" name="master" value="timur">Тимур</label></div></fieldset>
+        <h3 id="date">День</h3>
+        <div class="seg" id="days" role="group" aria-labelledby="date"></div>
+        <h3 id="clock">Время</h3>
+        <div class="seg" id="times" role="group" aria-labelledby="clock"></div>
+      </div>
+      <div class="till">
+        <div class="slot"></div>
+        <div class="roll"><p class="receipt" id="done" role="status"></p></div>
+        <button class="go" id="send" disabled>Записаться</button>
+      </div>
+    </form>
+  </div>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=python">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/barber">Код на GitHub</a><a href="../nomad/">Дальше: «Кочевник»</a></nav>
+</footer>
+</body>
+</html>

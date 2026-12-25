@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сколько печь: расчёт для пекарни</title>
+<meta name="description" content="Утро пекаря от масла до витрины, а потом модель считает, сколько круассанов испечь.">
+<meta property="og:title" content="Сколько печь: расчёт для пекарни">
+<meta property="og:description" content="Утро пекаря от масла до витрины, а потом модель считает, сколько круассанов испечь.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/bake.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17100B">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="butter.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="bake.css">
+<script type="module" src="bake.js"></script>
+</head>
+<body>
+<main>
+  <section class="dawn" id="dawn">
+    <div class="room" id="room">
+      <header class="top"><a class="name" href="./">Сколько печь</a><a class="hide" href="#plan">Расчёт</a><a href="../../?role=data">Все проекты</a></header>
+      <div class="frames" id="frames">
+        <img src="butter.webp" alt="Кубики масла в муке">
+        <img src="eggs.webp" alt="Яйца в горке муки">
+        <img src="hands.webp" alt="Пекарь раскладывает сырые круассаны">
+        <img src="oven.webp" alt="Противень с круассанами едет в печь">
+        <img src="ready.webp" alt="Румяные круассаны на бумаге">
+      </div>
+      <h1 class="sr">Сколько круассанов испечь на завтра</h1>
+      <p class="clock" id="clock" aria-hidden="true">03:10</p>
+      <p class="word" id="word" aria-hidden="true"></p>
+    </div>
+  </section>
+  <section class="plan" id="plan">
+    <h2>А сколько испечь на&nbsp;завтра?</h2>
+    <div class="ask">
+      <p>Испечёшь мало, и покупатели уйдут ни с чем. Испечёшь много, и вечером придётся списывать. Круассан стоит 1 100 ₸, на него уходит 380 ₸.</p>
+      <div class="week" id="week" role="group" aria-label="День недели"></div>
+      <label class="many" for="count"><output id="n" for="count"></output> круассанов</label>
+      <input id="count" type="range" min="0" value="70">
+      <p class="sum" id="sum" role="status"></p>
+      <button class="go" id="best" type="button"></button>
+    </div>
+    <div class="tray"><ul id="tray" aria-hidden="true"></ul><p id="legend"></p></div>
+  </section>
+  <section class="line"><h2>Прибыль растёт, а потом съедается остатками</h2><svg id="graph" viewBox="0 0 1000 262" role="img" aria-label="Средняя прибыль в зависимости от числа круассанов"></svg></section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/bake">Код на GitHub</a><a href="../homes/">Дальше: «Квадрат»</a></nav>
+</footer>
+</body>
+</html>

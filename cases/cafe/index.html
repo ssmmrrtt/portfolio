@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кофейня «Полдень»</title>
+<meta name="description" content="Сайт кофейни: чашка закручивается под прокрутку, напитки едут каруселью, заказ с собой.">
+<meta property="og:title" content="Кофейня «Полдень»">
+<meta property="og:description" content="Сайт кофейни: чашка закручивается под прокрутку, напитки едут каруселью, заказ с собой.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/cafe.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120A06">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="crema.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="cafe.css">
+<script type="module" src="cafe.js"></script>
+</head>
+<body>
+<main>
+<section class="pour" id="pour">
+  <div class="room" id="room">
+    <header class="top"><a class="name" href="./">Полдень</a><a class="hide" href="#hall">Кофейня</a><a href="#order">Заказ <output id="badge" aria-label="Позиций в заказе">0</output></a><a class="hide" href="../../?role=sites">Все проекты</a></header>
+    <div class="menu" id="menu" role="region" aria-label="Меню">
+      <h2 class="big" id="title" aria-live="polite"></h2>
+      <div class="wheel" id="wheel"></div>
+      <div class="deal">
+        <div class="turn"><button type="button" id="prev" aria-label="Предыдущий">←</button><button type="button" id="next" aria-label="Следующий">→</button></div>
+        <p id="note"></p>
+        <button class="go" type="button" id="add"></button>
+      </div>
+    </div>
+    <canvas id="cup" aria-hidden="true"></canvas>
+    <h1 id="hero"><span>Наливаем</span> <span>по спирали</span></h1>
+    <p class="say" id="say" aria-hidden="true"></p>
+  </div>
+</section>
+<section class="hall" id="hall">
+  <h2>Полдень длится весь день</h2>
+  <img class="open wide" src="pour.webp" width="1920" height="1280" loading="lazy" alt="Эспрессо густой струёй льётся в стакан">
+  <div class="words"><p>За стойкой шумит кофемолка, из печи тянет выпечкой. Приходите с книгой, ноутбуком или без дела.</p><p><strong>Каждый день с 8:00 до 21:00</strong></p></div>
+  <img class="open small" src="barista.webp" width="1200" height="800" loading="lazy" alt="Бариста рисует узор молоком на капучино">
+</section>
+<section class="order" id="order">
+  <h2>Заберите по дороге</h2>
+  <form id="form">
+    <ul id="lines"></ul>
+    <p class="total">Итого <output id="total"></output></p>
+    <label class="field">Как вас зовут<input id="name" name="name" required maxlength="40" autocomplete="off"></label>
+    <label class="field">Когда зайдёте<select id="when"><option>Через 10 минут</option><option>Через 20 минут</option><option>Через полчаса</option><option>Через час</option></select></label>
+    <button class="go" id="send">Оформить заказ</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=sites">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/cafe">Код на GitHub</a><a href="../grill/">Дальше: ресторан «Угли»</a></nav>
+</footer>
+</body>
+</html>

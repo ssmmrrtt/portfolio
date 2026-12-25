@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кочевник: куда успеть из Алматы</title>
+<meta name="description" content="Небо рвётся, как бумага, и за ним семь мест Казахстана. Python подберёт круг из Алматы под ваши километры.">
+<meta property="og:title" content="Кочевник: куда успеть из Алматы">
+<meta property="og:description" content="Небо рвётся, как бумага, и за ним семь мест Казахстана. Python подберёт круг из Алматы под ваши километры.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/nomad.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2E6BC4">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="sky2.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="nomad.css">
+<script type="module" src="nomad.js"></script>
+</head>
+<body>
+<main>
+  <section class="trip" id="trip" aria-label="Семь мест">
+    <div class="room" id="room">
+      <header class="top"><a class="name" href="./">Кочевник</a><a href="#route">Маршрут</a><a class="hide" href="../../?role=python">Все проекты</a></header>
+      <h1 class="sr">Кочевник: семь мест Казахстана</h1>
+      <canvas id="tear" aria-hidden="true"></canvas>
+      <article class="scrap" id="scrap" aria-live="polite"><h2 id="name"></h2><p id="about"></p></article>
+      <nav class="tabs" id="tabs" aria-label="Места"></nav>
+    </div>
+  </section>
+  <section class="road" id="route">
+    <svg class="rip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path id="rip"/></svg>
+    <div class="head"><h2>Сколько проедем?</h2><p>Двигайте ползунок. Кочевник соберёт круг из Алматы так, чтобы увидеть больше мест.</p></div>
+    <div class="ride"><output id="limit" for="range">До 1 500 км</output><input id="range" type="range" min="100" max="5500" step="100" value="1500" aria-label="Сколько километров готовы проехать"><p id="said" role="status"></p></div>
+    <ul class="strip" id="strip"></ul>
+  </section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=python">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/nomad">Код на GitHub</a><a href="../tint/">Дальше: «Оттенок»</a></nav>
+</footer>
+</body>
+</html>

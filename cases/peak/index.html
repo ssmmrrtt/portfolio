@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Высоко», домики в горах</title>
+<meta name="description" content="Сайт горных домиков: дом собирается на скале по прокрутке, стоимость отдыха считается сразу.">
+<meta property="og:title" content="«Высоко», домики в горах">
+<meta property="og:description" content="Сайт горных домиков: дом собирается на скале по прокрутке, стоимость отдыха считается сразу.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/peak.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFE6D8">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="stove.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="peak.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="peak.js"></script>
+</head>
+<body>
+<main>
+<section class="build" id="build">
+  <div class="room" id="room">
+    <header class="top"><a class="name" href="./">Высоко</a><a class="hide" href="#inside">Внутри</a><a href="#stay">Выбрать домик</a><a class="hide" href="../../?role=sites">Все проекты</a></header>
+    <canvas id="gl" role="img" aria-label="Деревянный домик собирается на заснеженной скале, наступает вечер, и в окнах загорается свет"></canvas>
+    <div class="line on"><h1>Дом там, где кончается дорога</h1><p>Листайте, и мы его построим</p></div>
+    <div class="line" aria-hidden="true"><b>Сосна, камень и стекло во весь фасад</b></div>
+    <div class="line" aria-hidden="true"><b>Осталось затопить печь</b></div>
+  </div>
+</section>
+<section class="inside-house" id="inside">
+  <h2>Сутки без города</h2>
+  <img class="open big" src="stove.webp" width="1600" height="1067" loading="lazy" alt="Комната с дровяной печью и большим окном в лес">
+  <p>Три домика стоят далеко друг от друга. Ни ресепшена, ни соседей за стеной: дрова сложены, печь прогревает дом за полчаса, тропа начинается от крыльца.</p>
+  <img class="open side" src="lounge.webp" width="1300" height="867" loading="lazy" alt="Гостиная под деревянной крышей с камином">
+</section>
+<section class="stay" id="stay">
+  <h2>Какой ваш?</h2>
+  <form id="form">
+    <fieldset id="houses"><legend class="sr">Домик</legend></fieldset>
+    <div class="plan">
+      <label class="field">Заезд<input type="date" id="from" required></label>
+      <label class="field">Выезд<input type="date" id="to" required></label>
+      <label class="check"><input type="checkbox" id="sauna"> Баня каждый вечер</label>
+      <p class="sum"><output id="total"></output><span id="detail"></span></p>
+      <button class="go">Забронировать</button>
+      <p id="done" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=sites">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/peak">Код на GitHub</a><a href="../flowers/">Дальше: цветочная мастерская «Охапка»</a></nav>
+</footer>
+</body>
+</html>

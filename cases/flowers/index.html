@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цветочная мастерская «Охапка»</title>
+<meta name="description" content="Сайт цветочной мастерской: букеты веером, выбор размера и открытка с живым предпросмотром.">
+<meta property="og:title" content="Цветочная мастерская «Охапка»">
+<meta property="og:description" content="Сайт цветочной мастерской: букеты веером, выбор размера и открытка с живым предпросмотром.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/flowers.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FF6FA3">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="peony.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="flowers.css">
+<script type="module" src="flowers.js"></script>
+</head>
+<body>
+<header class="top"><a class="name" href="./">Охапка</a><a class="hide" href="#care">Уход</a><a href="#card">Открытка</a><a class="hide" href="../../?role=sites">Все проекты</a></header>
+<main>
+<section class="bunch">
+  <h1>Охапка</h1>
+  <div class="fan" id="fan" role="group" aria-label="Выберите букет"></div>
+  <div class="pick">
+    <div aria-live="polite"><h2 id="title"></h2><p id="note"></p></div>
+    <div class="sizes" id="sizes" role="group" aria-label="Размер букета"></div>
+    <a class="go" href="#card" id="price"></a>
+  </div>
+</section>
+<section class="card" id="card">
+  <div class="post"><img id="post-img" src="peony.webp" width="760" height="1013" alt=""><p id="post-text"></p></div>
+  <form id="form">
+    <h2>Пара слов к букету</h2>
+    <label class="field">Текст открытки<textarea id="text" maxlength="140" rows="3">Просто так. Потому что вторник.</textarea></label>
+    <div class="two"><label class="field">Доставить<input type="date" id="day" required></label><label class="field">Кому<input id="name" required maxlength="40" autocomplete="off"></label></div>
+    <button class="go">Отправить букет</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+<section class="care" id="care">
+  <img class="open" src="market.webp" width="1600" height="1067" loading="lazy" alt="Прилавок с тюльпанами и розами, вид сверху">
+  <div><h2>Как продлить букету жизнь</h2><ul><li>Подрежьте стебли наискосок, хотя бы на сантиметр.</li><li>Меняйте воду каждый день и мойте вазу.</li><li>Уберите цветы от батареи и от фруктов.</li></ul></div>
+  <img class="open hands" src="florist.webp" width="1400" height="933" loading="lazy" alt="Флорист собирает букет из гортензий и пионов">
+</section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=sites">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/flowers">Код на GitHub</a><a href="../cafe/">Дальше: кофейня «Полдень»</a></nav>
+</footer>
+</body>
+</html>

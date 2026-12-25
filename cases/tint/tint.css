@@ -1,0 +1,34 @@
+:root{--a:#c9a93a;--ai:#111;--foot:#111;--foot-ink:#fff;--r:6px;--pad:clamp(1.25rem,3.4vw,3.25rem)}
+body{background:var(--a);color:var(--ai);font-family:Geologica,Manrope,sans-serif;transition:background .8s,color .4s}
+.lab{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden}
+.top .name{letter-spacing:-.05em}
+/* Фон страницы совпадает с фоном снимка, поэтому край растворяется */
+#photo{position:absolute;left:0;top:0;width:60vw;height:100%;object-fit:cover;object-position:var(--at,50% 62%);mask:linear-gradient(90deg,#000 74%,#0000)}
+h1{position:absolute;right:var(--pad);top:max(10.5vh,5.2rem);width:min(44vw,46rem);text-align:right;font-size:clamp(2.6rem,5.7vw,6.6rem);line-height:.98;letter-spacing:-.07em;font-weight:600}
+/* Веер: все полоски держатся на одном винте внизу */
+.fan{position:absolute;right:25vw;bottom:-13vh;width:min(12.5vw,190px);height:min(68vh,640px)}
+.fan button{position:absolute;inset:0;padding:1rem .9rem;border:0;border-radius:var(--r);display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;font-weight:600;font-size:clamp(.95rem,1.15vw,1.15rem);line-height:1.2;box-shadow:0 10px 30px -10px #0008;transform-origin:50% 94%;transform:rotate(calc((var(--i) - 2)*var(--step,19deg)));transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.fan button::after{content:"";position:absolute;left:50%;bottom:5%;width:16px;height:16px;translate:-50% 0;border-radius:50%;background:#0006;box-shadow:inset 0 0 0 3px #fff9}
+.fan button:is(:hover,:focus-visible){translate:calc(sin((var(--i) - 2)*var(--step,19deg))*4vh) calc(cos((var(--i) - 2)*var(--step,19deg))*-4vh)}
+.fan small{font-size:1em;font-weight:500}
+@media (prefers-reduced-motion:no-preference){.fan button{animation:spread 1.1s cubic-bezier(.16,1,.3,1) backwards}}
+@keyframes spread{from{transform:rotate(-38deg)}}
+.pick{position:absolute;z-index:3;left:var(--pad);bottom:max(3vh,1.2rem);display:flex;gap:.5rem;align-items:center}
+.pick button{width:60px;height:60px;padding:0;border:0;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 2px #ffffff80;transition:translate .3s}
+.pick button:hover{translate:0 -5px}
+.pick [aria-pressed=true]{box-shadow:0 0 0 2px #111,0 0 0 5px #fff}
+.pick img{width:100%;height:100%;object-fit:cover}
+.pick label{display:inline-flex;align-items:center;min-height:60px;padding:0 1.3rem;margin-left:.4rem;border-radius:var(--r);background:#111;color:#fff;font-weight:600;cursor:pointer;transition:background .25s}
+.pick label:hover{background:#3a3a3a}
+.pick label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.said{position:absolute;z-index:3;left:var(--pad);bottom:calc(max(3vh,1.2rem) + 74px);padding:.5rem .9rem;border-radius:var(--r);background:#fff;color:#111;font-weight:500}
+.said:empty{display:none}
+.again{min-height:44px;margin-left:.4rem;padding:0 1rem;border:2px solid;border-radius:var(--r);background:none;font-weight:600}
+@media (max-width:900px){
+  #photo{top:19%;width:100%;height:46%;mask:linear-gradient(#0000,#000 14% 78%,#0000)}
+  h1{left:var(--pad);right:auto;text-align:left;top:5rem;width:8em;font-size:clamp(2.4rem,10.5vw,4.5rem)}
+  .fan{right:50%;translate:50% 0;bottom:58px;width:23vw;height:42vh;--step:14.5deg}
+  .fan button{padding:.8rem .5rem;font-size:.84rem}
+  .pick{overflow-x:auto;right:0;padding:6px var(--pad) 6px 6px;margin-left:-6px;scrollbar-width:none}
+  .pick>*{flex:none}
+}

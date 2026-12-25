@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гараж: классика на вечер</title>
+<meta name="description" content="Соберите вечер за рулём классики: машина, свет, время и свой номер. Цена меняется сразу.">
+<meta property="og:title" content="Гараж: классика на вечер">
+<meta property="og:description" content="Соберите вечер за рулём классики: машина, свет, время и свой номер. Цена меняется сразу.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/garage.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090B">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="camaro.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="garage.css">
+<script type="module" src="garage.js"></script>
+</head>
+<body>
+<main>
+  <section class="bay" id="bay" data-light="torch">
+    <header class="top"><a class="name" href="./">Гараж</a><a class="hide" href="../../?role=web">Все проекты</a></header>
+    <div class="dark"><img src="camaro.webp" alt=""></div>
+    <div class="lit"><img id="lit" src="camaro.webp" alt="Автомобиль Camaro в тёмном гараже"></div>
+    <div class="gel" aria-hidden="true"></div>
+    <div class="head"><h1 id="name">Camaro</h1><p id="note"></p></div>
+    <p class="cost"><output id="total"></output><span id="detail"></span></p>
+    <div class="desk">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Что настроить"></div>
+      <div class="options" id="options" role="tabpanel" aria-live="off"></div>
+      <div class="end"><p id="done" role="status"></p><button class="go" id="book" type="button">Забронировать</button></div>
+    </div>
+    <div class="plate" id="plate" aria-hidden="true"><i>KZ</i><b id="number"></b></div>
+  </section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/garage">Код на GitHub</a><a href="../depth/">Дальше: «Глубина»</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Квадрат: квартиры на SQL</title>
+<meta name="description" content="Город на закате отъезжает в окно комнаты, появляются квартиры, и каждый фильтр превращается в запрос SQL.">
+<meta property="og:title" content="Квадрат: квартиры на SQL">
+<meta property="og:description" content="Город на закате отъезжает в окно комнаты, появляются квартиры, и каждый фильтр превращается в запрос SQL.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/homes.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1A1024">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="city.webp" as="image">
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="homes.css">
+<script src="../../assets/vendor/sql-wasm.js"></script>
+<script type="module" src="homes.js"></script>
+</head>
+<body>
+<main>
+  <section class="view" id="view">
+    <div class="room" id="room">
+      <header class="top"><a class="name" href="./">Квадрат</a><a href="#pick">Подобрать</a><a class="hide" href="../../?role=data">Все проекты</a></header>
+      <div class="city" id="city">
+        <img src="city.webp" width="2000" height="1257" alt="Алматы на закате: город, телебашня Коктобе и горы" fetchpriority="high">
+        <h1>Квадрат</h1>
+        <img class="front" src="front.webp" width="2000" height="460" alt="">
+      </div>
+      <div class="pane" id="pane" aria-hidden="true"></div>
+      <div class="flats" id="flats" aria-hidden="true"></div>
+      <p class="claim" id="claim">Цена метра против цены района. Лишнее видно сразу.</p>
+    </div>
+  </section>
+  <section class="pick" id="pick">
+    <h2>Квартира по цене района или дешевле</h2>
+    <form class="sift" id="form" onsubmit="return false">
+      <div><label for="max">Цена</label> <output id="cost" for="max"></output><input id="max" type="range" min="20" max="140" step="5" value="140"></div>
+      <fieldset><legend>Комнат</legend><div class="set"><label><input type="radio" name="rooms" value="0" checked>Все</label><label><input type="radio" name="rooms" value="1">1</label><label><input type="radio" name="rooms" value="2">2</label><label><input type="radio" name="rooms" value="3">3+</label></div></fieldset>
+      <label>Район<select id="district"><option value="">Любой</option></select></label>
+      <label>Сначала<select id="sort"><option value="price">дешёвые</option><option value="metre">с дешёвым метром</option><option value="area">просторные</option></select></label>
+    </form>
+    <p class="found" id="found" role="status">Открываю базу…</p>
+    <ul class="grid" id="grid"></ul>
+    <details class="sql"><summary>Запрос, который сейчас выполнился</summary><pre tabindex="0"><code id="code"></code></pre></details>
+  </section>
+</main>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=data">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/homes">Код на GitHub</a><a href="../season/">Дальше: «Сезон»</a></nav>
+</footer>
+</body>
+</html>

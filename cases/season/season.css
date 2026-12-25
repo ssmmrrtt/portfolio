@@ -1,0 +1,41 @@
+@font-face{font-family:"Dela Gothic One";src:url(../../assets/fonts/dela-gothic-one-latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(../../assets/fonts/dela-gothic-one-cyrillic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--tone:#FFD9D6;--ink:#4A0711;--foot:#4A0711;--foot-ink:#fff;--r:99px}
+body{background:var(--tone);color:var(--ink);transition:background .9s}
+h1,h2,.name{font-family:"Dela Gothic One",Manrope,sans-serif;font-weight:400;letter-spacing:-.03em}
+::selection{background:var(--ink);color:#fff}
+.top{position:relative}
+.year{display:grid;grid-template-rows:auto auto 1fr;height:calc(100svh - 76px);min-height:640px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;padding:.5rem clamp(1.25rem,4vw,3.5rem) 0}
+.head h1{font-size:clamp(2rem,5.2vw,5rem);line-height:1.02;max-width:11em}
+.head p{font-weight:700;font-size:1.15rem;max-width:23em;min-height:4.8em}
+.kinds{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.1rem clamp(1.25rem,4vw,3.5rem)}
+.kinds button{display:flex;align-items:center;gap:.65rem;min-height:56px;padding:4px 1.2rem 4px 4px;border:0;border-radius:99px;background:#ffffffb3;font-weight:700;transition:background .25s,color .25s}
+.kinds img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.kinds button:not([aria-pressed=true]):hover{background:#fff}.kinds [aria-pressed=true]{background:var(--ink);color:#fff}
+/* Высота фотографии и есть цена: форму графика задаёт clip-path */
+.chart{position:relative;min-height:300px}
+.fill{position:absolute;inset:0;transition:clip-path .95s cubic-bezier(.22,1,.36,1)}
+.fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.fill .on{opacity:1}
+.fill::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#0000,#0009)}
+.months{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));z-index:2}
+.months button{position:relative;border:0;padding:0 0 1.1rem;background:none;color:#fff;font-weight:700;display:flex;align-items:end;justify-content:center}
+.months button::before{content:"";position:absolute;left:50%;width:2px;top:calc(100% - var(--h));bottom:3rem;background:#fff;opacity:0;transition:opacity .2s}
+.months b{position:absolute;left:50%;top:calc(100% - var(--h));translate:-50% calc(-100% - 10px);padding:.4rem .8rem;border-radius:99px;background:var(--ink);color:#fff;white-space:nowrap;font-weight:800;opacity:0;transition:opacity .2s,top .95s cubic-bezier(.22,1,.36,1)}
+.months button:first-child b{left:0;translate:8px calc(-100% - 10px)}.months button:last-child b{left:auto;right:8px;translate:0 calc(-100% - 10px)}
+.months .best b,.months button:is(:hover,:focus-visible) b{opacity:1}
+.months button:is(:hover,:focus-visible)::before{opacity:.9}
+.months:hover .best:not(:hover) b{opacity:0}
+.months button:focus-visible{outline-offset:-4px}
+.data{background:#fff;padding:clamp(3rem,7vw,6rem) clamp(1.25rem,4vw,3.5rem)}
+.data h2{font-size:clamp(1.8rem,4vw,3.6rem)}
+.scroll{overflow-x:auto;margin-top:2rem}
+table{border-collapse:collapse;width:100%;min-width:900px;font-weight:600;font-variant-numeric:tabular-nums}
+th,td{padding:.8rem .5rem;text-align:right;border-bottom:1px solid #4a071133}
+th:first-child{text-align:left}
+td.low{background:#D3F3CF;font-weight:800}
+@media (max-width:760px){
+  .months button{font-size:.8rem}.months span{writing-mode:vertical-rl;rotate:180deg}.months button::before{bottom:4rem}
+  .year{height:auto;grid-template-rows:auto auto 52svh}.head p{min-height:6.4em}
+}

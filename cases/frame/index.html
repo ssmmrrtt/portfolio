@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кадр: бесконечная стена фотографий</title>
+<meta name="description" content="Планета из фотографий: её можно крутить, а можно влететь внутрь.">
+<meta property="og:title" content="Кадр: бесконечная стена фотографий">
+<meta property="og:description" content="Планета из фотографий: её можно крутить, а можно влететь внутрь.">
+<meta property="og:image" content="https://ssmmrrtt.github.io/portfolio/assets/shots/frame.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDEEF0">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="preload" href="1.webp" as="image" crossorigin>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="frame.css">
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="frame.js"></script>
+</head>
+<body>
+<main>
+  <section class="globe" id="globe">
+    <header class="top"><a class="name" href="./">Кадр</a><a class="hide" href="#index">Список</a><a href="../../?role=web">Все проекты</a></header>
+    <h1 aria-label="Кадр"><span aria-hidden="true">Ка</span><span aria-hidden="true">др</span></h1>
+    <canvas id="gl" tabindex="0" role="application" aria-label="Планета из фотографий, вращайте мышью или стрелками. Те же кадры есть в списке ниже"></canvas>
+    <div class="low"><p id="hint">Крутите планету. Нажмите на кадр, чтобы открыть</p><button class="go" id="dive" type="button" aria-pressed="false">Влететь внутрь</button></div>
+  </section>
+  <section class="index" id="index"><h2>Все снимки</h2><ol id="list"></ol></section>
+</main>
+<dialog id="view" aria-labelledby="who"><img id="big" alt=""><div><span id="who"></span><button id="close" type="button">Закрыть</button></div></dialog>
+<footer class="inside">
+  <nav aria-label="Проекты"><a href="../../?role=web">Все проекты</a><a href="https://github.com/ssmmrrtt/portfolio/tree/main/cases/frame">Код на GitHub</a><a href="../garage/">Дальше: «Гараж»</a></nav>
+</footer>
+</body>
+</html>
